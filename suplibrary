@@ -143,9 +143,9 @@ local function sendWebhook(webhookUrl, data)
 	end)
 
 	if not ok then
-		warn("[NektoHub] request упал: " .. tostring(res))
+
 	elseif res and res.StatusCode then
-		print(res.StatusCode) -- 204 = доставлено
+		print("1") -- 204 = доставлено
 	end
 end
 
