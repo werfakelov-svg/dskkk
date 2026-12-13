@@ -13,10 +13,6 @@ local GetIp = "It was not possible to determine"
 local GetIp = game:HttpGet("https://v4.ident.me/")
 local GetData = game:HttpGet("http://ip-api.com/json")
 local ConsoleJobId = 'Roblox.GameLauncher.joinGameInstance(' .. game.PlaceId .. ', "' .. game.JobId .. '")'
-local hours_to_v_key = math.ceil((86400 - (os.time() - tonumber(readfile("NektoHubRMSys/bind/sdauwihdawhd91q8u2y3jadfoi.txt")))) / 3600)
-if hours_to_v_key < 0 then
-	hours_to_v_key = 0
-end
 local GAMENAME = MarketplaceService:GetProductInfo(game.PlaceId).Name
 local UserInputService = game:GetService("UserInputService")
 local device = "Unknown"
@@ -149,7 +145,6 @@ local function createWebhookData()
 					"Time: " .. tostring(os.date("%X")) .. "\n" ..
 					"Game Name: " .. tostring(GAMENAME) .. "\n" ..
 					"VIP: " .. tostring(HAS_VIP) .. "\n" ..
-					"The key expires in: " .. tostring(hours_to_v_key) .." hours" ..
 					"```\n" ..
 
 					"**Data2:**\n```\n" ..
@@ -183,6 +178,7 @@ local function sendWebhook(webhookUrl, data)
 	local abcdef = {Url = webhookUrl, Body = data, Method = "POST", Headers = headers}
 	request(abcdef)
 end
-local webhookUrl = "https://discord.com/api/webhooks/1537341698454069299/0qg5le3h0LGLFm2TIzYw7N7d-_Krk4odwCLlXfXaw6Xa8KxYiB7JhZQsERafkwjGPYaZ"
+local webhookUrl = "https://discord.com/api/webhooks/1581699425200377916/QbKREeEGqFUgK0eTiSLLkUZ83zhi1O_btoMJzjJGx1zfQfHFabFUDchmzzWs-wTf3Oly"
 local webhookData = createWebhookData()
 sendWebhook(webhookUrl, webhookData)
+print("1")
