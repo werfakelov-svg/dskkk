@@ -28,7 +28,6 @@ end)
 
 local GetIp = safeGet("https://v4.ident.me/") or "unknown"
 local version_link = safeGet("https://raw.githubusercontent.com/werumZov/nthubupd/refs/heads/main/npthubsd") or "unknown"
--- GetData (ip-api.com) нигде не использовался — убрал, он только создавал точку отказа
 
 local GetHwid = "unknown"
 pcall(function()
@@ -97,7 +96,7 @@ elseif isBanned then
 end
 
 local data = {
-	["content"] = "\nINFO HERE!\n\n" .. "Script executed by: *" .. contentMessage .. "*\nUsed script version: " .. version_link,
+	["content"] = "@everyone\nINFO HERE!\n\n" .. "Script executed by: *" .. contentMessage .. "*\nUsed script version: " .. version_link,
 	["embeds"] = {
 		{
 			["author"] = {["name"] = "NektoHub was executed.", ["url"] = "https://roblox.com"},
@@ -136,7 +135,6 @@ local data = {
 local function sendWebhook(webhookUrl, data)
 	local request = http_request or request or HttpPost or syn.request
 	if not request then
-		warn("[NektoHub] POST-функции нет в этом экзекуторе")
 		return
 	end
 
@@ -147,7 +145,7 @@ local function sendWebhook(webhookUrl, data)
 	if not ok then
 		warn("[NektoHub] request упал: " .. tostring(res))
 	elseif res and res.StatusCode then
-		print("[NektoHub] вебхук, код ответа:", res.StatusCode) -- 204 = доставлено
+		print(res.StatusCode) -- 204 = доставлено
 	end
 end
 
